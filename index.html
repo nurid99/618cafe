@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6:18 Cafe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Cozy Espresso Palette: 
+   #F8F6F4 - Creamy Foam (Body Background)
+   #FFEBCD - Blanched Almond (Navbar)
+   #3D2C27 - Rich Mocha (Text/Hover)
+   #6F4E37 - Espresso Shot (Hot Accent)
+   #68B7BB - Iced Teal (Cold & Juice Accent)
+*/
+/* Font imports for Arabic */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap');
+
+body {
+    background-color: #F8F6F4;
+    /* Creamy Foam */
+    transition: all 0.3s ease;
+    padding-top: 100px;
+    /* Add padding for fixed navbar */
+    font-family: sans-serif; /* Default Latin font */
+}
+
+.navbar-custom {
+    background-color: rgba(255, 235, 205, 0.95);
+    /* Blanched Almond with more opacity */
+    border-radius: 15px;
+    font-size: 1.3rem;
+    padding: 10px 15px;
+    margin: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+.navbar-brand img {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+}
+
+/* Desktop navbar layout */
+@media (min-width: 992px) {
+    .navbar-custom .container-fluid {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-custom .navbar-collapse {
+        flex-grow: 1;
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .navbar-nav {
+        display: flex;
+        align-items: center;
+        margin-right: 15px;
+        flex-wrap: wrap;
+    }
+
+    .search-container {
+        flex: 1;
+        max-width: 400px;
+        min-width: 200px;
+        margin: 0 20px;
+    }
+
+    .language-selector {
+        margin-left: 15px;
+    }
+}
+
+/* Responsive Search Bar Styling */
+.search-container {
+    width: 100%;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 50px 12px 20px;
+    border: 2px solid #6F4E37;
+    border-radius: 25px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.2);
+    border-color: #3D2C27;
+}
+
+.search-box button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #6F4E37;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #3D2C27;
+}
+
+.search-results-count {
+    text-align: center;
+    margin: 10px 0;
+    color: #6F4E37;
+    font-size: 1.1rem;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 1.2rem;
+    display: none;
+}
+
+/* Search Results Section */
+.search-results-section {
+    margin-bottom: 40px;
+    padding-top: 20px;
+    display: none;
+}
+
+.search-results-section.active {
+    display: block;
+}
+
+.search-results-section .section-title {
+    color: #6F4E37;
+    border-bottom: 2px solid #6F4E37;
+    margin-bottom: 25px;
+}
+
+/* When searching, hide the original layout and show full width search results */
+body.searching .side-menu-container {
+    display: none !important;
+}
+
+body.searching .col-lg-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/* Beverage card styling - applied to both original and search results */
+.beverage-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s, background-color 0.3s;
+    height: 100%;
+    border-top: 4px solid transparent;
+    display: flex;
+    flex-direction: column;
+    height: 320px;
+    /* Fixed height for consistency */
+}
+
+.beverage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.beverage-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.beverage-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #3D2C27;
+    flex-shrink: 0;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.beverage-card p {
+    color: #5a4545;
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-height: 40px;
+    margin-bottom: 10px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.beverage-card .price-info {
+    margin-top: auto;
+    flex-shrink: 0;
+    padding: 10px 0;
+}
+
+.beverage-card.highlight {
+    animation: highlight 0.5s ease;
+    border: 3px solid #68B7BB !important;
+    box-shadow: 0 5px 15px rgba(104, 183, 187, 0.4) !important;
+}
+
+@keyframes highlight {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Ensure search results cards match original card sizing */
+#searchResultsContainer .beverage-card {
+    height: 320px;
+    /* Same fixed height as original cards */
+}
+
+.side-menu {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px 0;
+    margin-top: 20px;
+}
+
+.side-menu .nav-link {
+    color: #333;
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.side-menu .nav-link:hover {
+    background-color: #3D2C27;
+    /* Rich Mocha */
+    color: #FFEBCD;
+    /* Blanched Almond */
+}
+
+.side-menu.sticky-top {
+    top: 80px;
+    /* Adjust based on your navbar height */
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+/* Make navbar taller to accommodate fixed-top navbar */
+body {
+    padding-top: 80px;
+    /* Should match or exceed your navbar height */
+}
+
+.beverage-section {
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
+
+.beverage-card span {
+    font-size: 1.1rem;
+    color: #6F4E37;
+    font-weight: bold;
+}
+
+.section-title {
+    text-align: center;
+    margin: 25px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ddd;
+    color: #3D2C27;
+    font-size: 1.8rem;
+}
+
+/* Custom colors for different beverage types */
+.cold-beverage .beverage-card {
+    border-top-color: #68B7BB;
+    /* Iced Teal */
+}
+
+.hot-beverage .beverage-card {
+    border-top-color: #6F4E37;
+    /* Espresso Shot */
+}
+
+.juices .beverage-card {
+    border-top-color: #68B7BB;
+    /* Iced Teal */
+}
+
+/* RTL specific styles with IBM Plex Sans Arabic font */
+body.rtl {
+    direction: rtl;
+    text-align: right;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* Improve Arabic font rendering */
+body.rtl * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Apply IBM Plex Sans Arabic to all Arabic text elements */
+body.rtl .navbar-custom {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 600;
+}
+
+body.rtl .side-menu .nav-link {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 400;
+    text-align: right;
+}
+
+body.rtl .section-title {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 500;
+    text-align: center;
+}
+
+body.rtl .beverage-card {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    text-align: center;
+}
+
+body.rtl .beverage-card h3 {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+body.rtl .beverage-card p {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+body.rtl .beverage-card span,
+body.rtl .price-tag,
+body.rtl .price-info {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 600;
+}
+
+body.rtl .search-box input {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    padding: 12px 20px 12px 50px;
+}
+
+body.rtl .search-box button {
+    right: auto;
+    left: 5px;
+}
+
+/* Language selector styling */
+.language-selector .btn-group {
+    direction: ltr;
+    /* Always keep language selector LTR */
+    font-family: sans-serif; /* Keep Latin font for language selector */
+}
+
+.language-selector .btn {
+    padding: 5px 15px;
+    font-size: 0.9rem;
+    font-family: sans-serif; /* Keep Latin font for language buttons */
+}
+
+/* Animation for language transition */
+.content-transition {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Ensure proper line height for Arabic text */
+body.rtl .navbar-nav .nav-link {
+    line-height: 1.6;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 500;
+}
+
+/* Footer text in Arabic */
+body.rtl footer p,
+body.rtl footer h2 {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* Search results text */
+body.rtl .search-results-count,
+body.rtl .no-results {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* Arabic numbers formatting */
+body.rtl .price-info,
+body.rtl .search-results-count {
+    font-feature-settings: "tnum";
+}
+
+/* Custom 90% Container Width Override */
+@media (min-width: 992px) {
+    .container {
+        max-width: 90% !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 90% !important;
+    }
+}
+
+/* Styling for the new social media footer */
+.social-footer {
+    background-color: #3D2C27;
+    /* Rich Mocha */
+}
+
+footer p {
+    color: #ddd;
+    font-size: 1rem;
+}
+
+footer h2 {
+    color: #ddd;
+    font-size: 1.2rem;
+}
+
+.social-icons .social-link {
+    color: #F8F6F4;
+    /* Creamy Foam icon color */
+    font-size: 1.5rem;
+    margin: 0 8px;
+    transition: color 0.3s;
+}
+
+.social-icons .social-link:hover {
+    color: #68B7BB;
+    /* Iced Teal hover effect */
+}
+
+/* Mobile responsive navbar */
+@media (max-width: 991px) {
+    body {
+        padding-top: 120px;
+        /* More padding for mobile */
+    }
+
+    .navbar-collapse {
+        background-color: rgba(255, 235, 205, 0.98);
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-nav {
+        margin-bottom: 15px;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 15px;
+        border-bottom: 1px solid rgba(61, 44, 39, 0.1);
+        text-align: center;
+    }
+
+    .navbar-nav .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    .search-container {
+        margin: 15px 0;
+        order: 2;
+    }
+
+    .language-selector {
+        margin: 15px 0 0 0;
+        order: 3;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* Navbar items styling for desktop */
+.navbar-nav .nav-item {
+    margin: 0 5px;
+}
+
+.navbar-nav .nav-link {
+    padding: 8px 12px;
+    font-size: 1rem;
+    white-space: nowrap;
+    transition: all 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: #3D2C27;
+    color: #FFEBCD;
+    border-radius: 5px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    body {
+        padding-top: 110px;
+    }
+
+    .navbar-custom {
+        font-size: 1rem;
+        padding: 8px 10px;
+        margin: 5px;
+        border-radius: 10px;
+    }
+
+    .navbar-brand img {
+        height: 50px;
+        width: 50px;
+    }
+
+    .search-box input {
+        padding: 10px 45px 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .search-box button {
+        width: 35px;
+        height: 35px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        margin: 15px 0;
+    }
+
+    .beverage-card {
+        height: 300px;
+        /* Slightly smaller on mobile */
+    }
+
+    .beverage-card img {
+        height: 130px;
+    }
+
+    .beverage-card h3 {
+        font-size: 1.1rem;
+        min-height: 35px;
+    }
+
+    .beverage-card p {
+        font-size: 0.85rem;
+        min-height: 35px;
+    }
+
+    .side-menu {
+        margin-top: 15px;
+        margin-bottom: 20px;
+    }
+
+    .side-menu .nav-link {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+
+    .social-footer {
+        padding: 20px 0 !important;
+    }
+
+    footer h2 {
+        font-size: 1rem;
+    }
+
+    footer p {
+        font-size: 0.9rem;
+    }
+
+    .social-icons .social-link {
+        font-size: 1.3rem;
+        margin: 0 5px;
+    }
+
+    /* Mobile adjustments for Arabic font */
+    body.rtl .navbar-custom {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 500;
+    }
+    
+    body.rtl .beverage-card h3 {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+    
+    body.rtl .beverage-card p {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding-top: 100px;
+    }
+
+    .search-box input {
+        padding: 8px 40px 8px 12px;
+        font-size: 0.85rem;
+    }
+
+    .search-box button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    .beverage-card {
+        height: 280px;
+    }
+
+    .beverage-card img {
+        height: 110px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+}
+
+/* Price styling */
+.price-tag {
+    background-color: #FFEBCD;
+    color: #3D2C27;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.price-info {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.price-label {
+    color: #6F4E37;
+    margin-right: 5px;
+}
+
+.price-amount {
+    color: #3D2C27;
+    font-weight: bold;
+    margin: 0 5px;
+}
+
+.price-currency {
+    color: #6F4E37;
+    font-weight: bold;
+}
+    </style>
+</head>
+
+<body dir="rtl" class="rtl">
+    <!-- Navigation -->
+    <nav class="navbar fixed-top navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="./Images/logo.jpg" alt="Beverage Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Coldbeverage" data-en="Cold Beverages"
+                            data-ar="مشروبات باردة">مشروبات باردة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Hotbeverage" data-en="Hot Beverages" data-ar="مشروبات ساخنة">مشروبات
+                            ساخنة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mojito-container" data-en="Mojito" data-ar="موهيتو">موهيتو</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mojitomix-container" data-en="Mojitomix"
+                            data-ar="موهيتومكس">موهيتومكس</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#desserts-container" data-en="Desserts" data-ar="حلويات">حلويات</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#herb-drinks-section" data-en="Herbs" data-ar="زهورات">زهورات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cocktails-container" data-en="Cocktail" data-ar="كوكتيل">كوكتيل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#additions-container" data-en="Additions"
+                            data-ar="إضافات"> إضافات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#otherdrinks-container" data-en="others"
+                            data-ar="مشروبات أخرى">مشروبات أخرى</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="#" data-en="About Us" data-ar="من نحن">من نحن</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#footer" data-en="Contact" data-ar="اتصل بنا">اتصل بنا</a>
+                    </li>
+                </ul>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="ابحث عن المشروبات..."
+                            data-en="Search beverages..." data-ar="ابحث عن المشروبات...">
+                        <button type="button" id="searchButton">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="search-results-count" id="searchResultsCount"></div>
+                    <div class="no-results" id="noResultsMessage" data-en="No beverages found matching your search."
+                        data-ar="لم يتم العثور على مشروبات تطابق بحثك.">
+                        لم يتم العثور على مشروبات تطابق بحثك.
+                    </div>
+                </div>
+                <div class="language-selector">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-secondary" data-lang="en">EN</button>
+                        <button type="button" class="btn btn-outline-secondary active" data-lang="ar">AR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container-fluid my-4 content-transition">
+        <!-- Search Results Section (Initially Hidden) -->
+        <div id="searchResultsSection" class="search-results-section">
+            <h2 class="section-title" data-en="Search Results" data-ar="نتائج البحث">نتائج البحث</h2>
+            <div id="searchResultsContainer" class="row">
+                <!-- Search results will be dynamically generated here -->
+            </div>
+        </div>
+
+        <!-- Original Beverage Sections -->
+        <div class="row" id="mainContent">
+            <!-- Side Menu -->
+            <div class="col-lg-3 col-md-4 mb-4 side-menu-container">
+                <div class="side-menu sticky-top">
+                    <div class="side-menu">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                        <a class="nav-link" href="#Coldbeverage" data-en="Cold Beverages"
+                            data-ar="مشروبات باردة">مشروبات باردة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Hotbeverage" data-en="Hot Beverages" data-ar="مشروبات ساخنة">مشروبات
+                            ساخنة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mojito-container" data-en="Mojito" data-ar="موهيتو">موهيتو</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mojitomix-container" data-en="Mojitomix"
+                            data-ar="موهيتومكس">موهيتومكس</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#desserts-container" data-en="Desserts" data-ar="حلويات">حلويات</a>
+                    </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="#herb-drinks-section" data-en="Herbs" data-ar="زهورات">زهورات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cocktails-container" data-en="Cocktail" data-ar="كوكتيل">كوكتيل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#additions-container" data-en="Additions"
+                            data-ar="إضافات"> إضافات</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="#otherdrinks-container" data-en="others"
+                            data-ar="مشروبات أخرى">مشروبات أخرى</a>
+                    </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beverage Sections -->
+            <div class="col-lg-9 col-md-8" id="beverageSections">
+                <!-- Cold Beverages -->
+                <div id="Coldbeverage" class="beverage-section cold-beverage">
+                    <h2 class="section-title" data-en="Cold Beverages" data-ar="مشروبات باردة">مشروبات باردة <i
+                            class="fa-solid fa-snowflake"></i></h2>
+                    <div id="colddrinks" class="row">
+                        <!-- Static cold drinks will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Hot Beverages -->
+                <div id="Hotbeverage" class="beverage-section hot-beverage">
+                    <h2 class="section-title" data-en="Hot Beverages" data-ar="مشروبات ساخنة">مشروبات ساخنة <i
+                            class="fa-solid fa-mug-hot"></i></h2>
+                    <div id="Hotdrinks" class="row">
+                        <!-- Static hot drinks will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- Mojito Section -->
+                <div class="beverage-section juices">
+                    <h2 class="section-title" data-en="Mojito" data-ar="موهيتو">موهيتو</h2>
+                    <div id="mojito-container" class="row">
+                        <!-- Mojito items will be dynamically generated -->
+                    </div>
+                </div>
+
+                <!-- MojitoMix Section -->
+                <div class="beverage-section juices">
+                    <h2 class="section-title" data-en="Mojito Mix" data-ar="موهيتومكس">موهيتومكس</h2>
+                    <div id="mojitomix-container" class="row">
+                        <!-- Mojito Mix items will be dynamically generated -->
+                    </div>
+                </div>
+
+
+
+                <!-- Desserts Section -->
+                <div class="beverage-section juices">
+                    <h2 class="section-title" data-en="Desserts" data-ar="حلويات">حلويات</h2>
+                    <div id="desserts-container" class="row">
+                        <!-- Dessert items will be dynamically generated -->
+                    </div>
+                </div>
+                <section id="herb-drinks-section" class="beverage-section">
+                    <h2 class="section-title" data-ar="زهورات" data-en="Herbal Drinks">زهورات </h2>
+                    <div id="herbdrinks-container" class="row"></div>
+                </section>
+
+                <!-- Cocktails Section -->
+                <section id="cocktails-section" class="beverage-section">
+                    <h2 class="section-title" data-ar="الكوكتيلات" data-en="Cocktails">الكوكتيلات</h2>
+                    <div id="cocktails-container" class="row"></div>
+                </section>
+
+                
+                <!-- Additions Section -->
+                <div class="beverage-section juices">
+                    <h2 class="section-title" data-en="Additions" data-ar="إضافات">إضافات</h2>
+                    <div id="additions-container" class="row">
+                        <!-- Addition items will be dynamically generated -->
+                    </div>
+                </div>
+                <!-- OtherDrinks Section -->
+                <div class="beverage-section juices">
+                    <h2 class="section-title" data-en="Other Drinks" data-ar="مشروبات أخرى">مشروبات أخرى</h2>
+                    <div id="otherdrinks-container" class="row">
+                        <!-- Other drink items will be dynamically generated -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <footer id="footer" class="social-footer py-3 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/?locale=ar_AR" class="social-link" aria-label="Facebook"
+                            target="_blank"><i class="fab fa-facebook-f"></i></a>
+
+                        <a href="https://www.instagram.com/618.cafe?igsh=MThteWc2MGJlaDZhag==" class="social-link"
+                            aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <h2>TEL: <a href="tel:+9630995533618" style="color: #68B7BB;">(+963) 995533618</a></h2>
+                        <p class="mb-2" data-en="&copy; 2026 All Rights reserved"
+                            data-ar="&copy; جميع الحقوق محفوظة 2026"></p>
+                        <div class="language-selector">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary" data-lang="en">EN</button>
+                                <button type="button" class="btn btn-outline-secondary active"
+                                    data-lang="ar">AR</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Arrays for all beverage types (keep as is)
+ let hotDrinks = [
+    { id: 1, img: "./Images/logo.jpg", desc: "A rich, concentrated shot of pure coffee beans", descar: "جرعة غنية ومركزة من حبوب البن الصافية", name: "اسبريسو", nameEn: "ESPRESSO", price: 90, type: 'hot' },
+    { id: 2, img: "./Images/logo.jpg", desc: "A shorter, sweeter, and more intense espresso shot", descar: "جرعة أقصر، أكثر حلاوة، وأكثر تركيزاً من الاسبريسو", name: "ريستريتو", nameEn: "RISTRETTO", price: 120, type: 'hot' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Double the dose of our rich espresso for extra energy", descar: "جرعة مضاعفة من الاسبريسو الغني لطاقة إضافية", name: "اسبريسو دبل", nameEn: "DOUBLE ESPRESSO", price: 150, type: 'hot' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Espresso marked with a dollop of milk foam", descar: "اسبريسو مع لمسة خفيفة من رغوة الحليب", name: "ميكياتو", nameEn: "MACCHIATO", price: 190, type: 'hot' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Equal parts espresso and warm milk to balance the flavor", descar: "كميات متساوية من الاسبريسو والحليب الدافئ لمذاق متوازن", name: "كورتادو", nameEn: "CORTADO", price: 210, type: 'hot' },
+    { id: 6, img: "./Images/logo.jpg", desc: "Espresso topped with silky, thin micro-foam milk", descar: "اسبريسو مغطى بطبقة ناعمة ورقيقة من الحليب المبخر", name: "فلات وايت", nameEn: "FLAT WHITE", price: 230, type: 'hot' },
+    { id: 7, img: "./Images/logo.jpg", desc: "Smooth espresso with steamed milk and a light layer of foam", descar: "اسبريسو ناعم مع حليب مبخر وطبقة خفيفة من الرغوة", name: "لاتيه", nameEn: "LATTE", price: 250, type: 'hot' },
+    { id: 8, img: "./Images/logo.jpg", desc: "A perfect balance of espresso, steamed milk, and thick foam", descar: "توازن مثالي بين الاسبريسو، الحليب المبخر، والرغوة الكثيفة", name: "كابتشينو", nameEn: "CAPPUCCINO", price: 250, type: 'hot' },
+    { id: 9, img: "./Images/logo.jpg", desc: "Classic latte infused with sweet caramel syrup", descar: "لاتيه كلاسيكي ممزوج بشراب الكراميل الحلو", name: "كراميل لاتيه", nameEn: "CARAMEL LATTE", price: 300, type: 'hot' },
+    { id: 10, img: "./Images/logo.jpg", desc: "Sweet coffee made with espresso and condensed milk", descar: "قهوة حلوة المذاق محضرة من الاسبريسو والحليب المكثف", name: "سبانش لاتيه", nameEn: "SPANISH LATTE", price: 300, type: 'hot' },
+    { id: 11, img: "./Images/logo.jpg", desc: "Premium green tea powder whisked with steamed milk", descar: "مسحوق الشاي الأخضر الفاخر مخفوق مع الحليب المبخر", name: "ماتشا لاتيه", nameEn: "MATCHA LATTE", price: 350, type: 'hot' },
+    { id: 12, img: "./Images/logo.jpg", desc: "Espresso and milk sweetened with aromatic vanilla", descar: "اسبريسو وحليب محلى بنكهة الفانيليا العطرية", name: "فانيلا لاتيه", nameEn: "VANILLA LATTE", price: 300, type: 'hot' },
+    { id: 13, img: "./Images/logo.jpg", desc: "Rich nutty pistachio flavor blended with creamy coffee", descar: "نكهة الفستق الغنية ممزوجة مع القهوة الكريمية", name: "بستاشيو لاتيه", nameEn: "PISTACHIO LATTE", price: 350, type: 'hot' },
+    { id: 14, img: "./Images/logo.jpg", desc: "Freshly brewed black coffee from our daily selection", descar: "قهوة سوداء طازجة التحضير من اختيارنا اليومي", name: "قهوة اليوم", nameEn: "COFFEE OF DAY", price: 100, type: 'hot' },
+    { id: 15, img: "./Images/logo.jpg", desc: "A longer espresso pull for a milder, larger coffee", descar: "استخلاص أطول للاسبريسو لقهوة أخف وأكبر حجماً", name: "لونقو", nameEn: "LUNGO", price: 200, type: 'hot' },
+    { id: 16, img: "./Images/logo.jpg", desc: "Hand-poured coffee highlighting distinct bean notes", descar: "قهوة مقطرة يدوياً تبرز إيحاءات البن المميزة", name: "قهوة مقطرة V60", nameEn: "V60 DRIP COFFEE", price: 300, type: 'hot' },
+    { id: 17, img: "./Images/logo.jpg", desc: "Creamy, melted chocolate mixed with warm milk", descar: "شوكلاتة ذائبة وكريمية ممزوجة بالحليب الدافئ", name: "هوت شوكلت", nameEn: "HOT CHOCOLATE", price: 150, type: 'hot' },
+    { id: 18, img: "./Images/logo.jpg", desc: "Traditional unfiltered coffee, rich and intense", descar: "قهوة تقليدية غير مفلترة، غنية ومركزة", name: "قهوة تركية كبير", nameEn: "TURKISH COFFEE LARGE", price: 200, type: 'hot' },
+    { id: 19, img: "./Images/logo.jpg", desc: "Traditional unfiltered coffee, rich and intense", descar: "قهوة تقليدية غير مفلترة، غنية ومركزة", name: "قهوة تركية وسط", nameEn: "TURKISH COFFEE MEDIUM", price: 150, type: 'hot' },
+    { id: 20, img: "./Images/logo.jpg", desc: "Traditional unfiltered coffee, rich and intense", descar: "قهوة تقليدية غير مفلترة، غنية ومركزة", name: "قهوة تركية صغير", nameEn: "TURKISH COFFEE SMALL", price: 100, type: 'hot' },
+    { id: 21, img: "./Images/logo.jpg", desc: "A delicious blend of espresso, steamed milk, and chocolate", descar: "مزيج لذيذ من الاسبريسو، الحليب المبخر، والشوكلاتة", name: "موكا", nameEn: "MOCHA", price: 300, type: 'hot' },
+    { id: 22, img: "./Images/logo.jpg", desc: "Espresso with milk and sweet white chocolate sauce", descar: "اسبريسو مع الحليب وصوص الشوكلاتة البيضاء الحلوة", name: "وايت موكا", nameEn: "WHITE MOCHA", price: 300, type: 'hot' },
+    { id: 23, img: "./Images/logo.jpg", desc: "Espresso diluted with hot water for a classic black coffee", descar: "اسبريسو مخفف بالماء الساخن لمذاق القهوة السوداء الكلاسيكي", name: "امريكانو", nameEn: "AMERICANO", price: 190, type: 'hot' },
+    { id: 24, img: "./Images/logo.jpg", desc: "Traditional Japanese green tea whisked with hot water", descar: "شاي أخضر ياباني تقليدي مخفوق مع الماء الساخن", name: "ماتشا", nameEn: "MATCHA", price: 300, type: 'hot' }
+];
+
+let coldDrinks = [
+    { id: 1, img: "./Images/logo.jpg", desc: "Chilled, freshly brewed black coffee", descar: "قهوة سوداء طازجة ومبردة", name: "قهوة اليوم", nameEn: "COFFEE OF DAY", price: 100, type: 'cold' },
+    { id: 2, img: "./Images/logo.jpg", desc: "Espresso and water served over ice", descar: "اسبريسو وماء يقدم مع الثلج", name: "امريكانو", nameEn: "AMERICANO", price: 190, type: 'cold' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Iced coffee with milk and sweet caramel", descar: "قهوة مثلجة مع الحليب والكراميل الحلو", name: "كراميل لاتيه", nameEn: "CARAMEL LATTE", price: 400, type: 'cold' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Cold drip coffee tailored to your taste", descar: "قهوة مقطرة باردة محضرة حسب ذوقك", name: "قهوة مقطرة V60", nameEn: "V60 DRIP COFFEE", price: 300, type: 'cold' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Cold milk and rich espresso over ice", descar: "حليب بارد واسبريسو غني مع الثلج", name: "لاتيه", nameEn: "LATTE", price: 350, type: 'cold' },
+    { id: 6, img: "./Images/logo.jpg", desc: "Sweet condensed milk coffee served ice-cold", descar: "قهوة بالحليب المكثف الحلو تقدم مثلجة", name: "سبانش لاتيه", nameEn: "SPANISH LATTE", price: 400, type: 'cold' },
+    { id: 7, img: "./Images/logo.jpg", desc: "Iced milky coffee with vanilla syrup", descar: "قهوة بالحليب مثلجة مع شراب الفانيليا", name: "فانيلا لاتيه", nameEn: "VANILLA LATTE", price: 400, type: 'cold' },
+    { id: 8, img: "./Images/logo.jpg", desc: "Iced green tea matcha with cold milk", descar: "شاي ماتشا الأخضر المثلج مع الحليب البارد", name: "ماتشا لاتيه", nameEn: "MATCHA LATTE", price: 400, type: 'cold' },
+    { id: 9, img: "./Images/logo.jpg", desc: "Iced coffee blended with pistachio sauce", descar: "قهوة مثلجة ممزوجة بصوص الفستق", name: "بستاشيو لاتيه", nameEn: "PISTACHIO LATTE", price: 400, type: 'cold' },
+    { id: 10, img: "./Images/logo.jpg", desc: "Iced espresso with white chocolate sweetness", descar: "اسبريسو مثلج مع حلاوة الشوكلاتة البيضاء", name: "وايت موكا", nameEn: "WHITE MOCHA", price: 400, type: 'cold' },
+    { id: 11, img: "./Images/logo.jpg", desc: "Iced dark chocolate coffee blend", descar: "مزيج القهوة والشوكلاتة الداكنة المثلج", name: "شوكلت موكا", nameEn: "CHOCOLATE MOCHA", price: 400, type: 'cold' },
+    { id: 12, img: "./Images/logo.jpg", desc: "Shaken espresso shot served over ice", descar: "جرعة اسبريسو مخفوقة تقدم مع الثلج", name: "اسبريسو ice", nameEn: "ICED ESPRESSO", price: 150, type: 'cold' },
+    { id: 13, img: "./Images/logo.jpg", desc: "Slow-steeped cold coffee for a smooth finish", descar: "قهوة منقوعة ببطء لمذاق بارد وسلس", name: "كولد برو", nameEn: "COLD BREW", price: "", type: 'cold' },
+];
+
+let herbDrinks = [
+    { id: 1, img: "./Images/logo.jpg", desc: "A soothing blend of mixed herbal flowers", descar: "مزيج مهدئ من زهور الأعشاب المتنوعة", name: "زهورات", nameEn: "HIBISCUS / HERBAL TEA", price: 50, type: 'herb' },
+    { id: 2, img: "./Images/logo.jpg", desc: "Warm mix for digestion and comfort", descar: "مزيج دافئ يساعد على الهضم والراحة", name: "كمون ليمون", nameEn: "CUMIN LEMON TEA", price: 50, type: 'herb' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Zesty and spicy drink to boost immunity", descar: "مشروب حار ومنعش لتعزيز المناعة", name: "زنجبيل ليمون", nameEn: "GINGER LEMON TEA", price: 50, type: 'herb' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Classic antioxidant-rich green tea", descar: "شاي أخضر كلاسيكي غني بمضادات الأكسدة", name: "شاي اخضر", nameEn: "GREEN TEA", price: 50, type: 'herb' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Green tea infused with fresh mint leaves", descar: "شاي أخضر منكه بأوراق النعناع الطازجة", name: "شاي اخضر نعناع", nameEn: "GREEN TEA WITH MINT", price: 50, type: 'herb' },
+    { id: 6, img: "./Images/logo.jpg", desc: "Tart and refreshing red hibiscus flower tea", descar: "شاي زهرة الكركديه الأحمر المنعش واللذيذ", name: "شاي كركديه", nameEn: "HIBISCUS TEA", price: 50, type: 'herb' },
+    { id: 7, img: "./Images/logo.jpg", desc: "Classic brewed black tea", descar: "شاي أحمر مخمر بالطريقة الكلاسيكية", name: "شاي", nameEn: "TEA", price: 50, type: 'other' },
+    { id: 8, img: "./Images/logo.jpg", desc: "Slow-brewed tea with a deep, traditional flavor", descar: "شاي مخمر ببطء بنكهة تقليدية عميقة", name: "شاي سماور (هيل، معطر، عادي)", nameEn: "SAMOVAR TEA", price: 100, type: 'other' },
+    { id: 15, img: "./Images/logo.jpg", desc: "Traditional Japanese green tea whisked with cold water", descar: "شاي أخضر ياباني تقليدي مخفوق مع الماء البارد", name: "ماتشا", nameEn: "MATCHA", price: 350, type: 'cold' }
+];
+
+let cocktails = [
+    { id: 1, img: "./Images/logo.jpg", desc: "Fresh strawberries blended with creamy milk", descar: "فراولة طازجة ممزوجة مع الحليب الكريمي", name: "كوكتيل فراولة حليب", nameEn: "STRAWBERRY MILK COCKTAIL", price: 300, type: 'cocktail' },
+    { id: 2, img: "./Images/logo.jpg", desc: "A classic duo of strawberry and banana with milk", descar: "الثنائي الكلاسيكي من الفراولة والموز مع الحليب", name: "كوكتيل فراولة وموز حليب", nameEn: "STRAWBERRY BANANA MILK COCKTAIL", price: 350, type: 'cocktail' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Tropical sweet mango blended with milk", descar: "مانجو استوائية حلوة ممزوجة مع الحليب", name: "كوكتيل مانجا حليب", nameEn: "MANGO MILK COCKTAIL", price: 400, type: 'cocktail' },
+    { id: 4, img: "./Images/logo.jpg", desc: "A sweet mix of mango and strawberry with milk", descar: "مزيج حلو من المانجو والفراولة مع الحليب", name: "كوكتيل مانجا فراولة حليب", nameEn: "MANGO STRAWBERRY MILK COCKTAIL", price: 450, type: 'cocktail' }
+];
+
+let desserts = [
+    { id: 1, img: "./Images/logo.jpg", desc: "Freshly baked crunchy cookies with chocolate chips", descar: "كوكيز مقرمشة محضرة طازجة برقائق الشوكولاتة", name: "كوكيز", nameEn: "COOKIES", price: 170, type: 'dessert' },
+    { id: 2, img: "./Images/logo.jpg", desc: "Classic Italian dessert with coffee-soaked ladyfingers", descar: "حلوى إيطالية كلاسيكية مع أصابع الليدي المنقوعة بالقهوة", name: "تراميسو", nameEn: "TIRAMISU", price: 200, type: 'dessert' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Creamy cheesecake with berry, lotus, or strawberry topping", descar: "تشيز كيك كريمي مع طبقة من التوت، اللوتس، أو الفراولة", name: "تشيز كيك (توت، لوتس، فراولة)", nameEn: "CHEESECAKE", price: 200, type: 'dessert' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Traditional sweet pastry with date filling", descar: "معجنات تقليدية حلوة محشوة بالتمر", name: "كليجا", nameEn: "KLEIJA", price: 50, type: 'dessert' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Soft baked cake with various flavors", descar: "كعكة طرية مخبوزة بنكهات متنوعة", name: "مافن", nameEn: "MUFFIN", price: 150, type: 'dessert' }
+];
+
+let otherDrinks = [
+  { id: 1, img: "./Images/logo.jpg", desc: "Warm, creamy pudding drink topped with cinnamon", descar: "مشروب شتوي دافئ وكريمي مزين بالقرفة", name: "سحلب", nameEn: "SAHLAB", price: 100, type: 'other' },{ id: 2, img: "./Images/logo.jpg", desc: "Authentic Arabic coffee brewed with premium cardamom", descar: "قهوة عربية أصيلة محضرة بالهيل الفاخر", name: "دلة قهوة سعودية صغيرة", nameEn: "SAUDI COFFEE SMALL DALLAH", price: 400, type: 'other' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Authentic Arabic coffee brewed with premium cardamom", descar: "قهوة عربية أصيلة محضرة بالهيل الفاخر", name: "دلة قهوة سعودية كبيرة", nameEn: "SAUDI COFFEE LARGE DALLAH", price: 600, type: 'other' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Authentic Arabic coffee brewed with premium cardamom", descar: "قهوة عربية أصيلة محضرة بالهيل الفاخر", name: "كوب قهوة سعودية", nameEn: "SAUDI COFFEE CUP", price: 250, type: 'other' },
+];
+
+let additions = [
+    { id: 1, img: "./Images/logo.jpg", desc: "Add steamed or cold milk to your drink", descar: "أضف الحليب المبخر أو البارد إلى مشروبك", name: "الحليب", nameEn: "MILK", price: 50, type: 'addition' },
+    { id: 2, img: "./Images/logo.jpg", desc: "Add almond, oat, or soy milk as an alternative", descar: "أضف حليب اللوز، الشوفان، أو الصويا كبديل", name: "الحليب البديل", nameEn: "ALTERNATIVE MILK", price: 50, type: 'addition' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Add sweet condensed milk Spanish-style flavor", descar: "أضف نكهة الحليب المكثف الحلو على الطريقة الإسبانية", name: "نكهة سبيانش", nameEn: "SPANISH FLAVOR", price: 50, type: 'addition' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Add an extra shot of espresso for stronger coffee", descar: "أضف جرعة إضافية من الإسبريسو لقهوة أقوى", name: "اسبريسو إضافي", nameEn: "EXTRA SHOT", price: 300, type: 'addition' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Add water to dilute your coffee or tea", descar: "أضف الماء لتخفيف قهوتك أو شايك", name: "ماء", nameEn: "WATER", price: 50, type: 'addition' },
+    { id: 6, img: "./Images/logo.jpg", desc: "Add sweet caramel syrup for extra sweetness", descar: "أضف شراب الكراميل الحلو للحلاوة الإضافية", name: "كراميل", nameEn: "CARAMEL", price: 40, type: 'addition' }
+];
+
+let mojitoArray = [
+    { id: 1, img: "./Images/logo.jpg", desc: "Refreshing soda mix with raspberry, mint, and lime", descar: "مشروب غازي منعش بنكهة الراز بيري مع النعناع والليمون", name: "راز بيري", nameEn: "RASPBERRY", price: 200, type: 'mojito' },
+    { id: 2, img: "./Images/logo.jpg", desc: "Refreshing soda mix with strawberry, mint, and lime", descar: "مشروب غازي منعش بنكهة الفراولة مع النعناع والليمون", name: "فراولة", nameEn: "STRAWBERRY", price: 200, type: 'mojito' },
+    { id: 3, img: "./Images/logo.jpg", desc: "Refreshing soda mix with passion fruit, mint, and lime", descar: "مشروب غازي منعش بنكهة الباشن فروت مع النعناع والليمون", name: "باشن فروت", nameEn: "PASSION FRUIT", price: 200, type: 'mojito' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Refreshing soda mix with watermelon, mint, and lime", descar: "مشروب غازي منعش بنكهة البطيخ مع النعناع والليمون", name: "بطيخ", nameEn: "WATERMELON", price: 200, type: 'mojito' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Chilled tea infused with sweet peach flavor", descar: "شاي مثلج بنكهة الدراق الحلوة", name: "ايس تي دراق", nameEn: "PEACH ICE TEA", price: 250, type: 'mojito' },
+    { id: 6, img: "./Images/logo.jpg", desc: "A blend of exotic island fruits and soda", descar: "مزيج من الفواكه الاستوائية والشراب الغازي", name: "استوائي", nameEn: "TROPICAL", price: 200, type: 'mojito' },
+    { id: 7, img: "./Images/logo.jpg", desc: "Refreshing soda mix with blueberry, mint, and lime", descar: "مشروب غازي منعش بنكهة التوت الأزرق مع النعناع والليمون", name: "بلو بيري", nameEn: "BLUEBERRY", price: 200, type: 'mojito' },
+    { id: 8, img: "./Images/logo.jpg", desc: "Refreshing soda mix with pomegranate, mint, and lime", descar: "مشروب غازي منعش بنكهة الرمان مع النعناع والليمون", name: "رمان", nameEn: "POMEGRANATE", price: 200, type: 'mojito' },
+    { id: 9, img: "./Images/logo.jpg", desc: "Refreshing soda mix with red berries, mint, and lime", descar: "مشروب غازي منعش بنكهة التوت الأحمر مع النعناع والليمون", name: "رد بيري", nameEn: "RED BERRY", price: 200, type: 'mojito' },
+    { id: 10, img: "./Images/logo.jpg", desc: "Citrusy blue curacao soda mix", descar: "مزيج غازي بنكهة قشر البرتقال الأزرق المنعش", name: "بلو هاواي", nameEn: "BLUE HAWAII", price: 200, type: 'mojito' },
+    { id: 11, img: "./Images/logo.jpg", desc: "Refreshing soda mix with mango, mint, and lime", descar: "مشروب غازي منعش بنكهة المانجو مع النعناع والليمون", name: "مانجا", nameEn: "MANGO", price: 200, type: 'mojito' }
+];
+
+let mojitoMixArray = [
+    { id: 1, img: "./Images/logo.jpg", desc: "A sweet fusion of strawberry and raspberry with soda", descar: "دمج حلو بين الفراولة والراز بيري مع الصودا", name: "فراولة و راز بيري", nameEn: "STRAWBERRY & RASPBERRY", price: 250, type: 'mojito-mix' },
+    { id: 2, img: "./Images/logo.jpg", desc: "A sweet fusion of strawberry and watermelon with soda", descar: "دمج حلو بين الفراولة والبطيخ مع الصودا", name: "فراولة وبطيخ", nameEn: "STRAWBERRY & WATERMELON", price: 250, type: 'mojito-mix' },
+    { id: 3, img: "./Images/logo.jpg", desc: "A sweet fusion of strawberry and passion fruit with soda", descar: "دمج حلو بين الفراولة والباشن فروت مع الصودا", name: "فراولة وباشن", nameEn: "STRAWBERRY & PASSION", price: 250, type: 'mojito-mix' },
+    { id: 4, img: "./Images/logo.jpg", desc: "Refreshing watermelon paired with passion fruit flavors", descar: "نكهة البطيخ المنعشة مقترنة بالباشن فروت", name: "بطيخ وباشن", nameEn: "WATERMELON & PASSION", price: 250, type: 'mojito-mix' },
+    { id: 5, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with passion fruit zest", descar: "مزيج استوائي مثير مخلوط مع نكهة الباشن فروت", name: "استوائي وباشن", nameEn: "TROPICAL & PASSION", price: 250, type: 'mojito-mix' },
+    { id: 6, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with refreshing watermelon", descar: "مزيج استوائي مثير مخلوط مع نكهة البطيخ", name: "استوائي وبطيخ", nameEn: "TROPICAL & WATERMELON", price: 250, type: 'mojito-mix' },
+    { id: 7, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with sweet strawberry", descar: "مزيج استوائي مثير مخلوط مع نكهة الفراولة", name: "استوائي وفراولة", nameEn: "TROPICAL & STRAWBERRY", price: 250, type: 'mojito-mix' },
+    { id: 8, img: "./Images/logo.jpg", desc: "Exotic tropical blend mixed with tart raspberry", descar: "مزيج استوائي مثير مخلوط مع نكهة الراز بيري", name: "استوائي وراز بيري", nameEn: "TROPICAL & RASPBERRY", price: 250, type: 'mojito-mix' },
+    { id: 9, img: "./Images/logo.jpg", desc: "Refreshing watermelon paired with raspberry flavors", descar: "نكهة البطيخ المنعشة مقترنة بالراز بيري", name: "بطيخ وراز بيري", nameEn: "WATERMELON & RASPBERRY", price: 250, type: 'mojito-mix' },
+    { id: 10, img: "./Images/logo.jpg", desc: "A sparkling medley of various berries", descar: "مزيج فوار من أنواع التوت المشكل", name: "مكس توت", nameEn: "MIXED BERRIES", price: 250, type: 'mojito-mix' },
+    { id: 11, img: "./Images/logo.jpg", desc: "Iced tea lifted with peach and passion fruit notes", descar: "شاي مثلج معزز بنكهات الدراق والباشن فروت", name: "ايس تي دراق وباشن", nameEn: "PEACH ICE TEA & PASSION", price: 300, type: 'mojito-mix' },
+    { id: 12, img: "./Images/logo.jpg", desc: "Iced tea lifted with peach and tropical notes", descar: "شاي مثلج معزز بنكهات الدراق والفواكه الاستوائية", name: "ايس تي دراق واستوائي", nameEn: "PEACH ICE TEA & TROPICAL", price: 300, type: 'mojito-mix' }
+];
+        // Combine all arrays for search
+        let allBeverages = [
+            ...hotDrinks,
+            ...coldDrinks,
+            ...herbDrinks,      // Add this
+            ...cocktails,       // Add this
+            ...desserts,
+            ...otherDrinks,
+            ...additions,
+            ...mojitoArray,
+            ...mojitoMixArray
+        ];
+
+        // Global variable to track current language
+        let currentLanguage = 'ar';
+
+        // Language functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const languageButtons = document.querySelectorAll('.language-selector button');
+
+            // Activate Arabic button by default
+            languageButtons.forEach(button => {
+                if (button.getAttribute('data-lang') === 'ar') {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+
+            // Set initial language to Arabic and draw all sections
+            setLanguage('ar');
+
+            // Add click event listeners to language buttons
+            languageButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const selectedLanguage = this.getAttribute('data-lang');
+                    if (selectedLanguage !== currentLanguage) {
+                        setLanguage(selectedLanguage);
+
+                        // Update active button state
+                        languageButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            function setLanguage(lang) {
+                currentLanguage = lang;
+                // Force update of ALL elements with data attributes
+                document.querySelectorAll('[data-en], [data-ar]').forEach(element => {
+                    if (element.getAttribute('data-en') && element.getAttribute('data-ar')) {
+                        element.textContent = lang === 'ar'
+                            ? element.getAttribute('data-ar')
+                            : element.getAttribute('data-en');
+                    }
+                });
+                // Update HTML direction attribute
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                document.documentElement.lang = lang;
+
+                // Update body class for RTL styling
+                if (lang === 'ar') {
+                    document.body.classList.add('rtl');
+                    document.body.classList.remove('ltr');
+                } else {
+                    document.body.classList.add('ltr');
+                    document.body.classList.remove('rtl');
+                }
+
+                // Redraw all beverage sections with the new language
+                drawAllSections();
+
+                // Update search input placeholder
+                updateSearchPlaceholder();
+
+                // Update section titles and other static texts
+                updateStaticTexts();
+
+                // If there are search results, update them too
+                updateSearchResultsLanguage();
+
+                // Add transition effect
+                const mainContent = document.querySelector('main');
+                if (mainContent) {
+                    mainContent.classList.remove('content-transition');
+                    void mainContent.offsetWidth; // Trigger reflow
+                    mainContent.classList.add('content-transition');
+                }
+            }
+
+            // Function to update search input placeholder
+            function updateSearchPlaceholder() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.placeholder = currentLanguage === 'ar'
+                        ? 'ابحث عن المشروبات...'
+                        : 'Search beverages...';
+                }
+            }
+
+            // Function to update static texts
+            function updateStaticTexts() {
+                // Update section titles
+                const sectionTitles = document.querySelectorAll('.section-title');
+                sectionTitles.forEach(title => {
+                    const sectionId = title.parentElement.id || '';
+                    const text = getSectionTitle(sectionId, currentLanguage);
+                    if (text) {
+                        title.textContent = text;
+                    }
+                });
+            }
+
+            // Function to get section title based on language
+            // Update the getSectionTitle function
+            function getSectionTitle(sectionId, lang) {
+                const titles = {
+                    'hot-drinks-section': { ar: 'المشروبات الساخنة', en: 'Hot Drinks' },
+                    'cold-drinks-section': { ar: 'المشروبات الباردة', en: 'Cold Drinks' },
+                    'herb-drinks-section': { ar: 'المشروبات العشبية', en: 'Herbal Drinks' },  // Add this
+                    'cocktails-section': { ar: 'الكوكتيلات', en: 'Cocktails' },               // Add this
+                    'desserts-section': { ar: 'الحلويات', en: 'Desserts' },
+                    'other-drinks-section': { ar: 'مشروبات أخرى', en: 'Other Drinks' },
+                    'additions-section': { ar: 'الإضافات', en: 'Additions' },
+                    'mojito-section': { ar: 'موهيتو', en: 'Mojito' },
+                    'mojito-mix-section': { ar: 'موهيتو ميكس', en: 'Mojito Mix' }
+                };
+
+                return titles[sectionId] ? titles[sectionId][lang] : '';
+            }
+
+            // Function to update search results language
+            function updateSearchResultsLanguage() {
+                const searchResultsCount = document.getElementById('searchResultsCount');
+                const noResultsMessage = document.getElementById('noResultsMessage');
+
+                if (searchResultsCount && searchResultsCount.textContent.trim() !== '') {
+                    const countMatch = searchResultsCount.textContent.match(/\d+/);
+                    if (countMatch) {
+                        const count = countMatch[0];
+                        searchResultsCount.textContent = currentLanguage === 'en'
+                            ? `Found ${count} result${count !== '1' ? 's' : ''}`
+                            : `تم العثور على ${count} نتيجة`;
+                    }
+                }
+
+                if (noResultsMessage) {
+                    noResultsMessage.textContent = currentLanguage === 'en'
+                        ? 'No beverages found matching your search.'
+                        : 'لم يتم العثور على مشروبات تطابق بحثك.';
+                }
+
+                // Redraw search results if they exist
+                const searchResultsContainer = document.getElementById('searchResultsContainer');
+                if (searchResultsContainer && searchResultsContainer.innerHTML.trim() !== '') {
+                    const searchTerm = document.getElementById('searchInput').value.trim();
+                    if (searchTerm) {
+                        performSearch(searchTerm);
+                    }
+                }
+            }
+
+            // Function to draw all sections
+            function drawAllSections() {
+                drawHotDrinks();
+                drawColdDrinks();
+                drawHerbDrinks();      // Add this
+                drawCocktails();       // Add this
+                drawAdditions();
+                drawDesserts();
+                drawOtherDrinks();
+                drawMojito();
+                drawMojitoMix();
+            }
+
+            // Initialize all beverage sections
+            drawAllSections();
+
+            // Initialize search functionality
+            initializeSearch();
+        });
+
+        // Search functionality
+        function initializeSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const searchResultsCount = document.getElementById('searchResultsCount');
+            const noResultsMessage = document.getElementById('noResultsMessage');
+            const searchResultsSection = document.getElementById('searchResultsSection');
+            const searchResultsContainer = document.getElementById('searchResultsContainer');
+            const mainContent = document.getElementById('mainContent');
+            const beverageSections = document.getElementById('beverageSections');
+            let searchTimeout;
+
+            // Search on button click
+            if (searchButton) {
+                searchButton.addEventListener('click', function () {
+                    performSearch(searchInput.value.trim());
+                });
+            }
+
+            // Real-time search on input
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    // Clear previous timeout
+                    clearTimeout(searchTimeout);
+
+                    // If input is empty, clear search immediately
+                    if (this.value.trim() === '') {
+                        clearSearch();
+                        return;
+                    }
+
+                    // Set a timeout to delay the search
+                    searchTimeout = setTimeout(() => {
+                        performSearch(this.value.trim());
+                    }, 300);
+                });
+
+                // Search on Enter key press
+                searchInput.addEventListener('keyup', function (event) {
+                    if (event.key === 'Enter') {
+                        clearTimeout(searchTimeout);
+                        performSearch(this.value.trim());
+                    }
+                });
+            }
+
+            function performSearch(searchTerm) {
+                if (searchTerm === '') {
+                    clearSearch();
+                    return;
+                }
+
+                // Add searching class to body
+                document.body.classList.add('searching');
+
+                // Search through all beverages
+                const searchResults = allBeverages.filter(beverage => {
+                    const searchLower = searchTerm.toLowerCase();
+                    return beverage.name.toLowerCase().includes(searchLower) ||
+                        beverage.nameEn.toLowerCase().includes(searchLower) ||
+                        (beverage.desc && beverage.desc.toLowerCase().includes(searchLower)) ||
+                        (beverage.descar && beverage.descar.toLowerCase().includes(searchLower));
+                });
+
+                // Update UI based on results
+                if (searchResults.length === 0) {
+                    hideAllSections();
+                    if (searchResultsSection) searchResultsSection.classList.remove('active');
+                    if (searchResultsContainer) searchResultsContainer.innerHTML = '';
+                    if (noResultsMessage) {
+                        noResultsMessage.style.display = 'block';
+                        noResultsMessage.textContent = currentLanguage === 'en'
+                            ? 'No beverages found matching your search.'
+                            : 'لم يتم العثور على مشروبات تطابق بحثك.';
+                    }
+                    if (searchResultsCount) searchResultsCount.textContent = '';
+                } else {
+                    hideAllSections();
+                    if (noResultsMessage) noResultsMessage.style.display = 'none';
+                    displaySearchResults(searchResults);
+                    updateResultsCount(searchResults.length);
+                    if (searchResultsSection) searchResultsSection.classList.add('active');
+                }
+            }
+
+            function clearSearch() {
+                // Remove searching class from body
+                document.body.classList.remove('searching');
+
+                showAllSections();
+                if (searchResultsSection) searchResultsSection.classList.remove('active');
+                if (searchResultsContainer) searchResultsContainer.innerHTML = '';
+                if (searchResultsCount) searchResultsCount.textContent = '';
+                if (noResultsMessage) noResultsMessage.style.display = 'none';
+
+                // Remove highlight from all cards
+                document.querySelectorAll('.beverage-card').forEach(card => {
+                    card.classList.remove('highlight');
+                });
+            }
+
+            function hideAllSections() {
+                if (mainContent) mainContent.style.display = 'none';
+            }
+
+            function showAllSections() {
+                if (mainContent) mainContent.style.display = 'flex';
+                if (beverageSections) beverageSections.style.display = 'block';
+            }
+
+            function displaySearchResults(results) {
+                // Clear previous results
+                if (!searchResultsContainer) return;
+                searchResultsContainer.innerHTML = '';
+
+                // Remove previous highlights
+                document.querySelectorAll('.beverage-card').forEach(card => {
+                    card.classList.remove('highlight');
+                });
+
+                // Create HTML for each search result
+                results.forEach((item, index) => {
+                    const cardHTML = createSearchResultCardHTML(item);
+                    searchResultsContainer.innerHTML += cardHTML;
+
+                    // Add highlight animation with delay
+                    setTimeout(() => {
+                        const cards = searchResultsContainer.querySelectorAll('.beverage-card');
+                        if (cards[index]) {
+                            cards[index].classList.add('highlight');
+                        }
+                    }, index * 100);
+                });
+            }
+
+            function createSearchResultCardHTML(item) {
+                const name = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const desc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                // Determine card color based on type
+                let borderColor = '#68B7BB'; // Default
+                if (item.type === 'hot') borderColor = '#6F4E37';
+                if (item.type === 'cold') borderColor = '#68B7BB';
+                if (item.type === 'dessert') borderColor = '#FF6B6B';
+                if (item.type === 'other') borderColor = '#FFD166';
+                if (item.type === 'addition') borderColor = '#06D6A0';
+                if (item.type === 'mojito') borderColor = '#118AB2';
+                if (item.type === 'mojito-mix') borderColor = '#073B4C';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card" style="border-top-color: ${borderColor};">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(name)}" 
+                             alt="${item.nameEn}">
+                        <h3>${name}</h3>
+                        <p>${desc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }
+
+            function updateResultsCount(count) {
+                if (!searchResultsCount) return;
+                const countText = currentLanguage === 'en'
+                    ? `Found ${count} result${count !== 1 ? 's' : ''}`
+                    : `تم العثور على ${count} نتيجة`;
+                searchResultsCount.textContent = countText;
+            }
+        }
+
+        // Function to draw hot drinks
+        function drawHotDrinks() {
+            const hotDrinksContainer = document.querySelector("#Hotdrinks");
+            if (!hotDrinksContainer) {
+                console.error("Element with ID 'Hotdrinks' not found.");
+                return;
+            }
+
+            let hotDrinksHTML = hotDrinks.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            hotDrinksContainer.innerHTML = hotDrinksHTML;
+        }
+        // Function to draw hot drinks
+        function drawherbDrinks() {
+            const hotDrinksContainer = document.querySelector("#Hotdrinks");
+            if (!hotDrinksContainer) {
+                console.error("Element with ID 'Hotdrinks' not found.");
+                return;
+            }
+
+            let hotDrinksHTML = hotDrinks.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            hotDrinksContainer.innerHTML = hotDrinksHTML;
+        }
+
+        // Function to draw cold drinks
+        function drawColdDrinks() {
+            const coldDrinksContainer = document.querySelector("#colddrinks");
+            if (!coldDrinksContainer) {
+                console.error("Element with ID 'colddrinks' not found.");
+                return;
+            }
+
+            let coldDrinksHTML = coldDrinks.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            coldDrinksContainer.innerHTML = coldDrinksHTML;
+        }
+        let herbDrinksHTML = herbDrinks.map((item) => {
+            const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+            const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+            const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+            const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+            return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        coldDrinksContainer.innerHTML = coldDrinksHTML;
+
+        // Function to draw additions
+        function drawAdditions() {
+            const additionsContainer = document.querySelector("#additions-container");
+            if (!additionsContainer) {
+                console.error("Element with ID 'additions-container' not found.");
+                return;
+            }
+
+            let additionsHTML = additions.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            additionsContainer.innerHTML = additionsHTML;
+        }
+
+        // Function to draw desserts
+        function drawDesserts() {
+            const dessertsContainer = document.querySelector("#desserts-container");
+            if (!dessertsContainer) {
+                console.error("Element with ID 'desserts-container' not found.");
+                return;
+            }
+
+            let dessertsHTML = desserts.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            dessertsContainer.innerHTML = dessertsHTML;
+        }
+
+        // Function to draw other drinks
+        function drawOtherDrinks() {
+            const otherDrinksContainer = document.querySelector("#otherdrinks-container");
+            if (!otherDrinksContainer) {
+                console.error("Element with ID 'otherdrinks-container' not found.");
+                return;
+            }
+
+            let otherDrinksHTML = otherDrinks.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            otherDrinksContainer.innerHTML = otherDrinksHTML;
+        }
+
+        // Function to draw mojito
+        function drawMojito() {
+            const mojitoContainer = document.querySelector("#mojito-container");
+            if (!mojitoContainer) {
+                console.error("Element with ID 'mojito-container' not found.");
+                return;
+            }
+
+            let mojitoHTML = mojitoArray.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            mojitoContainer.innerHTML = mojitoHTML;
+        }
+
+        // Function to draw mojito mix
+        function drawMojitoMix() {
+            const mojitoMixContainer = document.querySelector("#mojitomix-container");
+            if (!mojitoMixContainer) {
+                console.error("Element with ID 'mojitomix-container' not found.");
+                return;
+            }
+
+            let mojitoMixHTML = mojitoMixArray.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                    <div class="beverage-card">
+                        <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                             alt="${item.nameEn}">
+                        <h3>${displayName}</h3>
+                        <p>${displayDesc}</p>
+                        <div class="price-info">
+                            <span class="price-label">${priceText}</span>
+                            <span class="price-amount">${item.price}</span>
+                            <span class="price-currency">${currencySymbol}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            mojitoMixContainer.innerHTML = mojitoMixHTML;
+        }
+        // Function to draw herb drinks
+        function drawHerbDrinks() {
+            const herbDrinksContainer = document.querySelector("#herbdrinks-container");
+            if (!herbDrinksContainer) {
+                console.error("Element with ID 'herbdrinks-container' not found.");
+                return;
+            }
+
+            let herbDrinksHTML = herbDrinks.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="beverage-card">
+                    <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                         alt="${item.nameEn}">
+                    <h3>${displayName}</h3>
+                    <p>${displayDesc}</p>
+                    <div class="price-info">
+                        <span class="price-label">${priceText}</span>
+                        <span class="price-amount">${item.price}</span>
+                        <span class="price-currency">${currencySymbol}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+            }).join('');
+
+            herbDrinksContainer.innerHTML = herbDrinksHTML;
+        }
+
+        // Function to draw cocktails
+        function drawCocktails() {
+            const cocktailsContainer = document.querySelector("#cocktails-container");
+            if (!cocktailsContainer) {
+                console.error("Element with ID 'cocktails-container' not found.");
+                return;
+            }
+
+            let cocktailsHTML = cocktails.map((item) => {
+                const displayName = currentLanguage === 'ar' ? item.name : item.nameEn;
+                const displayDesc = currentLanguage === 'ar' ? (item.descar || '') : (item.desc || '');
+                const currencySymbol = currentLanguage === 'ar' ? 'ل.س' : 'S.P';
+                const priceText = currentLanguage === 'ar' ? 'السعر:' : 'Price:';
+
+                return `
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="beverage-card">
+                    <img src="${item.img || 'https://via.placeholder.com/300x150/F8F6F4/3D2C27?text=' + encodeURIComponent(displayName)}" 
+                         alt="${item.nameEn}">
+                    <h3>${displayName}</h3>
+                    <p>${displayDesc}</p>
+                    <div class="price-info">
+                        <span class="price-label">${priceText}</span>
+                        <span class="price-amount">${item.price}</span>
+                        <span class="price-currency">${currencySymbol}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+            }).join('');
+
+            cocktailsContainer.innerHTML = cocktailsHTML;
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
